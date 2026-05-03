@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORPO FITNESS // NIGHT CITY PROTOCOL</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap');
+
+  :root {
+    --yellow: #FCE303;
+    --cyan: #00F5FF;
+    --red: #FF003C;
+    --pink: #FF2D78;
+    --dark: #090909;
+    --dark2: #0d0d0d;
+    --dark3: #111318;
+    --grid: #1a1a2e;
+    --text: #e8e0d0;
+    --muted: #4a4a5a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 80px;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(0,245,255,0.015) 40px, rgba(0,245,255,0.015) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0,245,255,0.015) 40px, rgba(0,245,255,0.015) 41px);
+  }
+
+  /* SCANLINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 3px);
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    background: var(--dark2);
+    border-bottom: 2px solid var(--yellow);
+    padding: 0;
+    overflow: hidden;
+  }
+  .header-glitch {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(252,227,3,0.03) 0%, transparent 60%, rgba(255,0,60,0.04) 100%);
+  }
+  .header-inner { position: relative; z-index: 1; padding: 28px 20px 22px; text-align: center; }
+  .corp-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; letter-spacing: 6px; color: var(--cyan);
+    text-transform: uppercase; margin-bottom: 8px;
+    text-shadow: 0 0 10px var(--cyan);
+  }
+  .corp-tag::before { content: '> '; }
+  .corp-tag::after { content: ' <'; }
+
+  h1 {
+    font-size: clamp(28px, 8vw, 58px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--yellow);
+    text-shadow: 3px 3px 0 var(--red), 0 0 30px rgba(252,227,3,0.4);
+    margin-bottom: 6px;
+  }
+  .h1-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(10px, 2.5vw, 13px);
+    color: var(--red);
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px var(--red);
+    margin-bottom: 10px;
+  }
+  .profile-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    border: 1px solid #222; display: inline-block;
+    padding: 4px 12px; border-radius: 2px;
+    letter-spacing: 2px;
+  }
+  .corner { position: absolute; width: 16px; height: 16px; border-color: var(--yellow); border-style: solid; }
+  .corner-tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+  .corner-tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+  .corner-bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+  .corner-br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+  /* GLOBAL PROGRESS */
+  .global-progress {
+    background: var(--dark3);
+    border-bottom: 1px solid #222;
+    padding: 14px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .global-progress::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--yellow);
+    box-shadow: 0 0 12px var(--yellow);
+  }
+  .gp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .gp-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; letter-spacing: 3px; color: var(--cyan);
+    text-transform: uppercase; text-shadow: 0 0 8px var(--cyan);
+  }
+  .gp-title::before { content: '// '; }
+  .gp-pct {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 24px; color: var(--yellow);
+    text-shadow: 0 0 15px var(--yellow);
+  }
+  .gp-bar-bg {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    height: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .gp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--yellow), var(--red));
+    box-shadow: 0 0 12px var(--yellow);
+    transition: width .5s cubic-bezier(.4,0,.2,1);
+    position: relative;
+  }
+  .gp-bar-fill::after {
+    content: '';
+    position: absolute; right: 0; top: 0; bottom: 0; width: 3px;
+    background: #fff;
+    box-shadow: 0 0 8px #fff;
+  }
+  .gp-sessions { display: flex; gap: 5px; margin-top: 10px; flex-wrap: wrap; }
+  .gp-dot {
+    width: 10px; height: 10px;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    background: #222; transition: all .3s;
+  }
+  .gp-dot.done { background: var(--yellow); box-shadow: 0 0 6px var(--yellow); }
+
+  .reset-btn {
+    display: block; margin: 10px auto 0;
+    background: none;
+    border: 1px solid #333; color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; padding: 5px 14px;
+    cursor: pointer; transition: all .2s;
+    letter-spacing: 2px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .reset-btn:hover { border-color: var(--red); color: var(--red); box-shadow: 0 0 10px rgba(255,0,60,0.3); }
+
+  /* TABS */
+  .tabs { display: flex; background: #0a0a0a; border-bottom: 1px solid #1a1a1a; overflow-x: auto; }
+  .tab {
+    flex: 1; padding: 12px 8px;
+    background: none; border: none; border-bottom: 3px solid transparent;
+    color: var(--muted); cursor: pointer; text-align: center;
+    min-width: 100px; transition: all .2s;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  .tab.active { background: var(--dark3); color: var(--text); }
+  .tab-phase { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; }
+  .tab-label { font-size: 13px; font-weight: 700; margin-top: 3px; text-transform: uppercase; }
+  .tab-weeks { font-size: 10px; color: var(--muted); margin-top: 2px; font-family: 'Share Tech Mono', monospace; }
+  .tab-prog { font-size: 10px; font-family: 'Share Tech Mono', monospace; margin-top: 3px; }
+
+  /* PHASE DESC */
+  .phase-desc {
+    background: var(--dark3);
+    border-bottom: 1px solid #1a1a1a;
+    padding: 12px 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .phase-diamond {
+    width: 8px; height: 8px;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    flex-shrink: 0;
+  }
+  .phase-desc p { color: #888; font-size: 14px; font-style: italic; font-family: 'Share Tech Mono', monospace; font-size: 11px; }
+
+  /* SESSIONS */
+  .sessions { padding: 14px 12px 0; }
+  .session-card {
+    background: var(--dark3);
+    border: 1px solid #1e1e2e;
+    border-left: 3px solid transparent;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: all .2s;
+    position: relative;
+  }
+  .session-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  }
+  .session-card.session-done { border-left-color: var(--yellow) !important; }
+  .session-card.session-done::after {
+    content: '';
+    position: absolute; top: 0; left: 0; bottom: 0; width: 3px;
+    box-shadow: 0 0 12px var(--yellow);
+  }
+
+  .session-header {
+    width: 100%; background: none; border: none;
+    padding: 13px 14px;
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer; text-align: left; font-family: 'Rajdhani', sans-serif;
+  }
+  .session-icon { font-size: 20px; }
+  .session-info { flex: 1; }
+  .session-day {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--muted); font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  }
+  .session-type { color: var(--text); font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .session-badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px; padding: 3px 9px;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    white-space: nowrap;
+  }
+  .done-badge {
+    display: none;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px; color: var(--yellow);
+    background: rgba(252,227,3,0.1);
+    border: 1px solid rgba(252,227,3,0.3);
+    padding: 3px 9px; letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--yellow);
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+  .session-done .done-badge { display: inline-block; }
+  .session-done .session-badge { display: none; }
+
+  .chevron { color: var(--muted); font-size: 14px; transition: transform .2s; margin-left: 6px; }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* SESSION PROGRESS */
+  .session-prog-wrap { padding: 0 14px 6px; }
+  .session-prog-bar { height: 2px; background: #1a1a1a; overflow: hidden; }
+  .session-prog-fill { height: 100%; transition: width .3s; }
+  .session-prog-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; color: var(--muted); margin-top: 3px; letter-spacing: 1px;
+  }
+
+  /* EXERCISES */
+  .exercises { display: none; padding: 0 14px 14px; border-top: 1px solid #1a1a1a; }
+  .exercises.open { display: block; }
+  .ex-list { padding-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+
+  .ex-item {
+    background: #0d0d12;
+    border: 1px solid #1a1a2a;
+    border-left: 2px solid transparent;
+    padding: 10px 12px;
+    display: flex; gap: 10px; align-items: flex-start;
+    cursor: pointer; transition: all .2s; user-select: none;
+  }
+  .ex-item:hover { background: #111118; border-color: #2a2a3a; }
+  .ex-item.checked { background: #0a100a; border-left-color: var(--yellow); }
+
+  .ex-check {
+    width: 20px; height: 20px;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    background: #1a1a2a;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px; transition: all .2s;
+    font-size: 10px; color: transparent;
+  }
+  .ex-item.checked .ex-check {
+    background: var(--yellow);
+    color: #000;
+    box-shadow: 0 0 10px rgba(252,227,3,0.5);
+  }
+
+  .ex-content { flex: 1; }
+  .ex-name {
+    color: var(--text); font-size: 14px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    transition: all .2s;
+  }
+  .ex-item.checked .ex-name { color: #333; text-decoration: line-through; }
+  .ex-reps { font-family: 'Share Tech Mono', monospace; font-size: 11px; margin-top: 3px; transition: color .2s; }
+  .ex-item.checked .ex-reps { color: #2a2a2a !important; }
+  .ex-tip { color: #444; font-size: 11px; font-family: 'Share Tech Mono', monospace; margin-top: 4px; }
+  .ex-tip::before { content: '// '; color: var(--cyan); opacity: 0.5; }
+
+  /* TIPS */
+  .tips { padding: 22px 12px 0; }
+  .tips-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px; letter-spacing: 5px; color: var(--cyan);
+    text-transform: uppercase; margin-bottom: 12px; padding-left: 4px;
+    text-shadow: 0 0 8px var(--cyan);
+  }
+  .tips-title::before { content: '>>> '; }
+  .tip-card {
+    background: var(--dark3); border: 1px solid #1a1a2a;
+    border-left: 2px solid var(--red);
+    padding: 11px 14px;
+    display: flex; gap: 12px; align-items: flex-start; margin-bottom: 7px;
+  }
+  .tip-icon { font-size: 18px; flex-shrink: 0; }
+  .tip-title { color: var(--yellow); font-size: 13px; font-weight: 700; text-transform: uppercase; margin-bottom: 3px; letter-spacing: 1px; }
+  .tip-text { color: #666; font-size: 12px; line-height: 1.5; font-family: 'Share Tech Mono', monospace; }
+
+  footer {
+    text-align: center; margin-top: 30px;
+    color: #2a2a2a; font-size: 10px;
+    font-family: 'Share Tech Mono', monospace; letter-spacing: 2px;
+  }
+
+  .phase-content { display: none; }
+  .phase-content.active { display: block; }
+
+  /* Glitch animation on header */
+  @keyframes glitch {
+    0%, 95%, 100% { text-shadow: 3px 3px 0 var(--red), 0 0 30px rgba(252,227,3,0.4); transform: translate(0); }
+    96% { text-shadow: -3px -3px 0 var(--cyan), 3px 3px 0 var(--red); transform: translate(2px, -1px); }
+    97% { text-shadow: 3px -3px 0 var(--red), -3px 3px 0 var(--cyan); transform: translate(-2px, 1px); }
+    98% { text-shadow: 3px 3px 0 var(--red), 0 0 30px rgba(252,227,3,0.4); transform: translate(0); }
+  }
+  h1 { animation: glitch 6s infinite; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-glitch"></div>
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+  <div class="header-inner">
+    <div class="corp-tag">NIGHT CITY CORPO FITNESS PROTOCOL</div>
+    <h1>BODY MOD<br>PROGRAM</h1>
+    <div class="h1-sub">// 8 SEMAINES // PHASE ALPHA //</div>
+    <div class="profile-tag">AGENT :: 80KG // 1M70 // 38ANS // ÉQUIPEMENT : ÉLASTIQUES + HALTÈRES + TAPIS</div>
+  </div>
+</header>
+
+<!-- Global progress -->
+<div class="global-progress">
+  <div class="gp-header">
+    <div class="gp-title">Progression Système</div>
+    <div class="gp-pct" id="gp-pct">0%</div>
+  </div>
+  <div class="gp-bar-bg"><div class="gp-bar-fill" id="gp-bar" style="width:0%"></div></div>
+  <div class="gp-sessions" id="gp-dots"></div>
+  <button class="reset-btn" onclick="resetAll()">↺ RÉINITIALISER PROTOCOLE</button>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div id="phase-desc" class="phase-desc">
+  <div class="phase-diamond" id="dot"></div>
+  <p id="desc-text"></p>
+</div>
+<div id="phases-container"></div>
+
+<div class="tips">
+  <div class="tips-title">Directives de survie</div>
+  <div class="tip-card"><span class="tip-icon">💧</span><div><div class="tip-title">Hydratation</div><div class="tip-text">2–2,5L d'eau par jour // +++ les jours d'entraînement</div></div></div>
+  <div class="tip-card"><span class="tip-icon">😴</span><div><div class="tip-title">Récupération</div><div class="tip-text">7–8h de sommeil // recharge système obligatoire</div></div></div>
+  <div class="tip-card"><span class="tip-icon">🥗</span><div><div class="tip-title">Carburant</div><div class="tip-text">Déficit -300 kcal/jour // protéines 1.8g/kg // fibres max</div></div></div>
+  <div class="tip-card"><span class="tip-icon">📈</span><div><div class="tip-title">Métriques</div><div class="tip-text">Tour de taille hebdo // poids = donnée secondaire</div></div></div>
+  <div class="tip-card"><span class="tip-icon">🔄</span><div><div class="tip-title">Protocole</div><div class="tip-text">Une séance ratée = donnée ignorée // abandon = game over</div></div></div>
+</div>
+
+<footer>// AVERTISSEMENT : CONSULTE UN MÉDECIN AVANT D'ACTIVER LE PROTOCOLE SI PATHOLOGIES DÉTECTÉES //</footer>
+
+<script>
+const phases = [
+  {
+    phase: "PH-01", label: "Initialisation", weeks: "SEM. 1–2", color: "#00F5FF",
+    desc: "> Calibration du système. Objectif : ne pas crash.",
+    sessions: [
+      { day: "LUNDI", type: "Cardio Protocol", icon: "🏃", duration: "30 MIN",
+        exercises: [{ name: "Marche rapide / marche-course alternée", reps: "30 min continu", tip: "Rythme où tu peux parler mais es essoufflé" }] },
+      { day: "MARDI", type: "Full Body Init", icon: "💪", duration: "30 MIN",
+        exercises: [
+          { name: "Squats poids du corps", reps: "3 × 12 reps", tip: "" },
+          { name: "Pompes (genoux si besoin)", reps: "3 × 8 reps", tip: "" },
+          { name: "Fentes avant alternées", reps: "3 × 10 reps/jambe", tip: "" },
+          { name: "Gainage frontal", reps: "3 × 20 sec", tip: "" },
+          { name: "Curl biceps haltères 2×10kg", reps: "3 × 10 reps", tip: "" }
+        ]},
+      { day: "MERCREDI", type: "Récupération Active", icon: "🧘", duration: "30 MIN",
+        exercises: [{ name: "Stretching / marche légère", reps: "30 min", tip: "Mobilité hanches, dos, épaules" }] },
+      { day: "JEUDI", type: "Cardio Protocol", icon: "🏃", duration: "30 MIN",
+        exercises: [{ name: "Marche rapide / marche-course", reps: "30 min", tip: "" }] },
+      { day: "VENDREDI", type: "Full Body Init", icon: "💪", duration: "30 MIN",
+        exercises: [
+          { name: "Hip thrust poids du corps", reps: "3 × 15 reps", tip: "" },
+          { name: "Rowing élastique", reps: "3 × 12 reps", tip: "Tire vers ventre, coudes le long du corps" },
+          { name: "Dips sur chaise", reps: "3 × 8 reps", tip: "" },
+          { name: "Gainage latéral", reps: "3 × 15 sec/côté", tip: "" },
+          { name: "Développé épaules haltères", reps: "3 × 10 reps", tip: "" }
+        ]},
+      { day: "SAMEDI", type: "Free Roam Cardio", icon: "⚡", duration: "30 MIN",
+        exercises: [{ name: "Vélo, natation, sport au choix", reps: "30 min", tip: "Change de support pour ne pas t'ennuyer" }] }
+    ]
+  },
+  {
+    phase: "PH-02", label: "Intensification", weeks: "SEM. 3–5", color: "#FCE303",
+    desc: "> Augmentation de charge. HIIT Module activé.",
+    sessions: [
+      { day: "LUNDI", type: "HIIT Module", icon: "🔥", duration: "30 MIN",
+        exercises: [
+          { name: "30 sec effort / 30 sec repos × 15 rounds", reps: "15 min HIIT", tip: "Jumping jacks, genoux hauts, squats sautés" },
+          { name: "Marche récupération", reps: "15 min", tip: "" }
+        ]},
+      { day: "MARDI", type: "Lower Body Rig", icon: "🦵", duration: "30 MIN",
+        exercises: [
+          { name: "Squats haltères 2×10kg", reps: "4 × 12 reps", tip: "" },
+          { name: "Fentes marchées haltères", reps: "3 × 10/jambe", tip: "" },
+          { name: "Soulevé de terre haltères", reps: "3 × 12 reps", tip: "Dos droit, hanches en arrière" },
+          { name: "Élévation mollets", reps: "3 × 20 reps", tip: "" },
+          { name: "Pont fessiers élastique", reps: "3 × 15 reps", tip: "" }
+        ]},
+      { day: "MERCREDI", type: "Récupération Active", icon: "🧘", duration: "30 MIN",
+        exercises: [{ name: "Yoga / stretching ciblé", reps: "30 min", tip: "Focus ischio-jambiers + bas du dos" }] },
+      { day: "JEUDI", type: "HIIT Module", icon: "🔥", duration: "30 MIN",
+        exercises: [{ name: "Circuit 40 sec effort / 20 sec repos", reps: "4 rounds", tip: "Burpees (sans saut), mountain climbers, squats" }] },
+      { day: "VENDREDI", type: "Upper Body Rig", icon: "💪", duration: "30 MIN",
+        exercises: [
+          { name: "Pompes classiques", reps: "4 × 10 reps", tip: "" },
+          { name: "Rowing élastique 1 bras", reps: "3 × 12/bras", tip: "" },
+          { name: "Curl + Press épaules haltères", reps: "3 × 10 reps", tip: "Mouvement combiné" },
+          { name: "Extension triceps élastique", reps: "3 × 12 reps", tip: "" },
+          { name: "Gainage + rotation", reps: "3 × 10/côté", tip: "" }
+        ]},
+      { day: "SAMEDI", type: "Endurance Run", icon: "🏃", duration: "30–40 MIN",
+        exercises: [{ name: "Course / marche rapide continue", reps: "30–40 min", tip: "Zone 2 : rythme confortable, tu peux parler" }] }
+    ]
+  },
+  {
+    phase: "PH-03", label: "Surcharge", weeks: "SEM. 6–8", color: "#FF003C",
+    desc: "> Protocole maximum. Corps en zone rouge.",
+    sessions: [
+      { day: "LUNDI", type: "HIIT Overload", icon: "🔥", duration: "30 MIN",
+        exercises: [{ name: "Tabata 20 sec effort / 10 sec repos × 8", reps: "4 exercices – 2 rounds", tip: "Squats sautés, burpees, mountain climbers, jumping jacks" }] },
+      { day: "MARDI", type: "Full Body Implants", icon: "🏋️", duration: "30 MIN",
+        exercises: [
+          { name: "Goblet squat 1 haltère 10kg", reps: "4 × 15 reps", tip: "" },
+          { name: "Soulevé de terre + rowing combiné", reps: "3 × 10 reps", tip: "" },
+          { name: "T Push-up (pompes + rotation)", reps: "3 × 8/côté", tip: "" },
+          { name: "Fentes + curl biceps", reps: "3 × 10/jambe", tip: "" },
+          { name: "Gainage dynamique (montées de genoux)", reps: "3 × 20 reps", tip: "" }
+        ]},
+      { day: "MERCREDI", type: "Récupération Active", icon: "🧘", duration: "30 MIN",
+        exercises: [{ name: "Marche + mobilité articulaire", reps: "30 min", tip: "" }] },
+      { day: "JEUDI", type: "HIIT + Core", icon: "🔥", duration: "30 MIN",
+        exercises: [
+          { name: "HIIT 30/30 × 12 rounds", reps: "12 min", tip: "" },
+          { name: "Crunchs", reps: "3 × 20 reps", tip: "" },
+          { name: "Relevés de jambes allongé", reps: "3 × 15 reps", tip: "" },
+          { name: "Russian twist haltère léger", reps: "3 × 20 reps", tip: "" }
+        ]},
+      { day: "VENDREDI", type: "Elastic Combat", icon: "💪", duration: "30 MIN",
+        exercises: [
+          { name: "Squat élastique", reps: "4 × 15 reps", tip: "" },
+          { name: "Tirage vertical élastique", reps: "3 × 12 reps", tip: "Fixe l'élastique en hauteur" },
+          { name: "Développé couché élastique", reps: "3 × 12 reps", tip: "" },
+          { name: "Hip thrust élastique", reps: "3 × 15 reps", tip: "" },
+          { name: "Gainage 45 sec", reps: "3 × 45 sec", tip: "" }
+        ]},
+      { day: "SAMEDI", type: "Final Protocol", icon: "🏃", duration: "40 MIN",
+        exercises: [
+          { name: "Course continue ou nordique", reps: "25 min", tip: "" },
+          { name: "Étirements complets", reps: "15 min", tip: "Protocole accompli. Tu mérites ça." }
+        ]}
+    ]
+  }
+];
+
+const STORAGE_KEY = 'fitness_cyberpunk_v1';
+function loadProgress() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; } }
+function saveProgress(data) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {} }
+
+let progress = loadProgress();
+let currentPhase = 0;
+
+function exKey(pi, si, ei) { return `${pi}-${si}-${ei}`; }
+function isChecked(pi, si, ei) { return !!progress[exKey(pi, si, ei)]; }
+function isSessionDone(pi, si) { return phases[pi].sessions[si].exercises.every((_, ei) => isChecked(pi, si, ei)); }
+function totalExercises() { return phases.reduce((a, p) => a + p.sessions.reduce((b, s) => b + s.exercises.length, 0), 0); }
+function totalChecked() { return Object.values(progress).filter(Boolean).length; }
+
+function buildDots() {
+  const wrap = document.getElementById('gp-dots');
+  wrap.innerHTML = '';
+  phases.forEach((p, pi) => {
+    p.sessions.forEach((s, si) => {
+      const dot = document.createElement('div');
+      dot.className = 'gp-dot' + (isSessionDone(pi, si) ? ' done' : '');
+      dot.title = `${p.phase} – ${s.day} ${s.type}`;
+      wrap.appendChild(dot);
+    });
+  });
+}
+
+function updateGlobalProgress() {
+  const total = totalExercises();
+  const done = totalChecked();
+  const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+  document.getElementById('gp-pct').textContent = pct + '%';
+  document.getElementById('gp-bar').style.width = pct + '%';
+  buildDots();
+  updateTabProgress();
+}
+
+function updateTabProgress() {
+  document.querySelectorAll('.tab').forEach((tab, pi) => {
+    const p = phases[pi];
+    const total = p.sessions.reduce((a, s) => a + s.exercises.length, 0);
+    const done = p.sessions.reduce((a, s, si) => a + s.exercises.filter((_, ei) => isChecked(pi, si, ei)).length, 0);
+    const el = tab.querySelector('.tab-prog');
+    if (el) { el.textContent = done + '/' + total; el.style.color = done === total ? p.color : '#4a4a5a'; }
+  });
+}
+
+function updateSessionUI(pi, si) {
+  const s = phases[pi].sessions[si];
+  const total = s.exercises.length;
+  const done = s.exercises.filter((_, ei) => isChecked(pi, si, ei)).length;
+  const card = document.getElementById(`card-${pi}-${si}`);
+  const fill = document.getElementById(`sfill-${pi}-${si}`);
+  const label = document.getElementById(`slabel-${pi}-${si}`);
+  if (fill) { fill.style.width = (done / total * 100) + '%'; fill.style.background = phases[pi].color; if (done === total) fill.style.boxShadow = `0 0 8px ${phases[pi].color}`; }
+  if (label) label.textContent = `SYS :: ${done}/${total} modules complétés`;
+  const allDone = done === total;
+  if (card) { card.classList.toggle('session-done', allDone); if (allDone) card.style.borderLeftColor = phases[pi].color; }
+}
+
+function toggleExercise(pi, si, ei) {
+  const key = exKey(pi, si, ei);
+  progress[key] = !progress[key];
+  saveProgress(progress);
+  const item = document.getElementById(`ex-item-${pi}-${si}-${ei}`);
+  if (item) item.classList.toggle('checked', !!progress[key]);
+  updateSessionUI(pi, si);
+  updateGlobalProgress();
+}
+
+function buildTabs() {
+  const tabs = document.getElementById('tabs');
+  phases.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab' + (i === 0 ? ' active' : '');
+    btn.innerHTML = `<div class="tab-phase" style="color:${i===0?p.color:'#2a2a3a'}">${p.phase}</div><div class="tab-label">${p.label}</div><div class="tab-weeks">${p.weeks}</div><div class="tab-prog" style="color:#4a4a5a">0/0</div>`;
+    btn.style.borderBottomColor = i === 0 ? p.color : 'transparent';
+    btn.style.boxShadow = i === 0 ? `inset 0 -3px 0 ${p.color}, 0 0 15px ${p.color}22` : 'none';
+    btn.onclick = () => switchPhase(i);
+    tabs.appendChild(btn);
+  });
+}
+
+function switchPhase(i) {
+  currentPhase = i;
+  const p = phases[i];
+  document.querySelectorAll('.tab').forEach((t, idx) => {
+    t.classList.toggle('active', idx === i);
+    t.style.borderBottomColor = idx === i ? phases[idx].color : 'transparent';
+    t.style.boxShadow = idx === i ? `inset 0 -3px 0 ${phases[idx].color}, 0 0 15px ${phases[idx].color}22` : 'none';
+    t.querySelector('.tab-phase').style.color = idx === i ? phases[idx].color : '#2a2a3a';
+  });
+  document.getElementById('dot').style.background = p.color;
+  document.getElementById('dot').style.boxShadow = `0 0 8px ${p.color}`;
+  document.getElementById('desc-text').textContent = p.desc;
+  document.querySelectorAll('.phase-content').forEach((el, idx) => el.classList.toggle('active', idx === i));
+}
+
+function buildPhases() {
+  const container = document.getElementById('phases-container');
+  phases.forEach((p, pi) => {
+    const div = document.createElement('div');
+    div.className = 'phase-content' + (pi === 0 ? ' active' : '');
+    let sessionsHTML = '';
+    p.sessions.forEach((s, si) => {
+      const allDone = isSessionDone(pi, si);
+      const done = s.exercises.filter((_, ei) => isChecked(pi, si, ei)).length;
+      const total = s.exercises.length;
+      const exHTML = s.exercises.map((ex, ei) => {
+        const checked = isChecked(pi, si, ei);
+        return `<div class="ex-item${checked?' checked':''}" id="ex-item-${pi}-${si}-${ei}" onclick="toggleExercise(${pi},${si},${ei})">
+          <div class="ex-check">✓</div>
+          <div class="ex-content">
+            <div class="ex-name">${ex.name}</div>
+            <div class="ex-reps" style="color:${p.color}">${ex.reps}</div>
+            ${ex.tip?`<div class="ex-tip">${ex.tip}</div>`:''}
+          </div>
+        </div>`;
+      }).join('');
+      sessionsHTML += `
+        <div class="session-card${allDone?' session-done':''}" id="card-${pi}-${si}" style="border-left-color:${allDone?p.color:'transparent'}">
+          <button class="session-header" onclick="toggleSession(${pi},${si})">
+            <span class="session-icon">${s.icon}</span>
+            <div class="session-info">
+              <div class="session-day">${s.day}</div>
+              <div class="session-type">${s.type}</div>
+            </div>
+            <span class="session-badge" style="background:${p.color}22;color:${p.color}">${s.duration}</span>
+            <span class="done-badge">✓ DONE</span>
+            <span class="chevron" id="chev-${pi}-${si}">▾</span>
+          </button>
+          <div class="session-prog-wrap">
+            <div class="session-prog-bar"><div class="session-prog-fill" id="sfill-${pi}-${si}" style="width:${done/total*100}%;background:${p.color};${allDone?'box-shadow:0 0 8px '+p.color:''}"></div></div>
+            <div class="session-prog-label" id="slabel-${pi}-${si}">SYS :: ${done}/${total} modules complétés</div>
+          </div>
+          <div class="exercises" id="ex-${pi}-${si}"><div class="ex-list">${exHTML}</div></div>
+        </div>`;
+    });
+    div.innerHTML = `<div class="sessions">${sessionsHTML}</div>`;
+    container.appendChild(div);
+  });
+}
+
+function toggleSession(pi, si) {
+  const ex = document.getElementById(`ex-${pi}-${si}`);
+  const chev = document.getElementById(`chev-${pi}-${si}`);
+  const card = document.getElementById(`card-${pi}-${si}`);
+  const isOpen = ex.classList.toggle('open');
+  chev.classList.toggle('open', isOpen);
+  if (!card.classList.contains('session-done')) {
+    card.style.borderColor = isOpen ? phases[pi].color + '44' : '#1e1e2e';
+    card.style.borderLeftColor = isOpen ? phases[pi].color + '88' : 'transparent';
+  }
+}
+
+function resetAll() {
+  if (confirm('RÉINITIALISER LE PROTOCOLE ? Cette action est irréversible.')) {
+    progress = {}; saveProgress(progress);
+    document.querySelectorAll('.ex-item').forEach(el => el.classList.remove('checked'));
+    document.querySelectorAll('.session-card').forEach(el => { el.classList.remove('session-done'); el.style.borderLeftColor = 'transparent'; });
+    phases.forEach((p, pi) => p.sessions.forEach((s, si) => updateSessionUI(pi, si)));
+    updateGlobalProgress();
+  }
+}
+
+buildTabs();
+buildPhases();
+switchPhase(0);
+updateGlobalProgress();
+</script>
+</body>
+</html>
